@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上海房屋贷款税费计算器</title>
+    <link rel="stylesheet" href="src/css/style.css">
+    <script src="src/lib/chart.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>上海房屋贷款税费计算器</h1>
+
+        <!-- 贷款计算器部分 -->
+        <section id="loan-calculator">
+            <h2>房屋贷款税费计算</h2>
+            <form id="loan-form">
+                <div class="form-group">
+                    <label for="house-price">房屋总价（万元）</label>
+                    <input type="number" id="house-price" min="0" step="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="down-payment">首付预算（万元）</label>
+                    <input type="number" id="down-payment" min="0" step="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="fund-loan">公积金贷款（万元）</label>
+                    <input type="number" id="fund-loan" min="0" step="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="commercial-loan">商业贷款（万元）</label>
+                    <input type="number" id="commercial-loan" min="0" step="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="loan-term">贷款期限（年）</label>
+                    <input type="number" id="loan-term" min="1" max="30" step="1" value="20" required>
+                </div>
+                <div class="form-group">
+                    <label for="house-type">住房类型</label>
+                    <select id="house-type">
+                        <option value="first">首套房</option>
+                        <option value="second">二套房</option>
+                    </select>
+                </div>
+                <div class="form-group" id="rate-info">
+                    <h4>当前利率</h4>
+                    <p>公积金贷款利率：<span id="fund-rate">2.60%</span></p>
+                    <p>商业贷款利率：<span id="commercial-rate">3.05%</span></p>
+                </div>
+                <button type="button" id="calculate-loan">计算</button>
+            </form>
+
+            <div id="loan-result">
+                <h3>计算结果</h3>
+                <div class="result-section">
+                    <h4>等额本息</h4>
+                    <p>月供：<span id="equal-principal-interest">0</span> 元</p>
+                    <p>总利息：<span id="total-interest-equal">0</span> 元</p>
+                </div>
+                <div class="result-section">
+                    <h4>等额本金</h4>
+                    <p>首月月供：<span id="equal-principal-first">0</span> 元</p>
+                    <p>总利息：<span id="total-interest-principal">0</span> 元</p>
+                </div>
+                <div class="result-section">
+                    <h4>税费情况</h4>
+                    <p>契税：<span id="deed-tax">0</span> 元</p>
+                    <p>其他税费：<span id="other-taxes">0</span> 元</p>
+                </div>
+                <div class="result-section" id="prepayment-result" style="display: none;">
+                    <h4>提前还贷情况</h4>
+                    <p>所付税费总和：<span id="total-taxes-prepayment">0</span> 元</p>
+                    <p>平均每年成本：<span id="annual-cost">0</span> 元</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="cost-chart"></canvas>
+            </div>
+        </section>
+
+        <!-- 租售比计算部分 -->
+        <section id="rent-ratio-calculator">
+            <h2>租售比计算</h2>
+            <form id="rent-form">
+                <div class="form-group">
+                    <label for="house-price-rent">房子总价（万元）</label>
+                    <input type="number" id="house-price-rent" min="0" step="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="monthly-rent">月租金（元）</label>
+                    <input type="number" id="monthly-rent" min="0" step="100" required>
+                </div>
+                <button type="button" id="calculate-rent">计算</button>
+            </form>
+
+            <div id="rent-result">
+                <h3>计算结果</h3>
+                <p>租售比：<span id="rent-ratio">0</span>%</p>
+                <p>年租金：<span id="annual-rent">0</span> 元</p>
+            </div>
+        </section>
+
+        <!-- 数据保存部分 -->
+        <section id="data-storage">
+            <h2>数据保存</h2>
+            <form id="save-form">
+                <div class="form-group">
+                    <label for="property-name">房产名称</label>
+                    <input type="text" id="property-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="property-price">总价（万元）</label>
+                    <input type="number" id="property-price" min="0" step="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="property-rent">月租金（元）</label>
+                    <input type="number" id="property-rent" min="0" step="100" required>
+                </div>
+                <div class="form-group">
+                    <label for="property-area">面积（平方米）</label>
+                    <input type="number" id="property-area" min="0" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="property-location">位置</label>
+                    <input type="text" id="property-location" required>
+                </div>
+                <div class="form-group">
+                    <label for="property-floor">楼层</label>
+                    <input type="number" id="property-floor" min="1" step="1" required>
+                </div>
+                <button type="button" id="save-data">收藏</button>
+            </form>
+
+            <div id="saved-data">
+                <h3>已保存数据</h3>
+                <ul id="data-list"></ul>
+            </div>
+        </section>
+    </div>
+
+    <script src="src/js/chart.js"></script>
+    <script src="src/js/calculator.js"></script>
+    <script src="src/js/rent-ratio.js"></script>
+    <script src="src/js/storage.js"></script>
+</body>
+
+</html>

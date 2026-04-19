@@ -1,0 +1,23 @@
+{
+  "name": "house-loan-calculator",
+  "version": "1.0.0",
+  "description": "上海房屋贷款税费计算器",
+  "main": "index.html",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && npx http-server -p 3000",
+    "dev": "npx http-server -p 3000"
+  },
+  "keywords": [
+    "loan",
+    "calculator",
+    "house",
+    "tax"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "http-server": "^14.1.1"
+  }
+}
